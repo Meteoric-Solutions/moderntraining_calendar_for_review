@@ -1,0 +1,292 @@
+/* --- Global Block Container: Modern Dashboard Card Style --- */
+.moderntraining-calendar-block {
+    padding: 15px; /* Increased padding */
+    background-color: #fff;
+    border-radius: 12px; /* Consistent rounding */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Soft shadow like other cards */
+}
+
+/* --- FullCalendar Toolbar (Header) Styling --- */
+
+/* Title Font */
+.moderntraining-calendar-block .fc-toolbar-title {
+    font-size: 1.5rem; /* Larger title */
+    font-weight: 700;
+    color: #333;
+}
+
+/* Toolbar Layout/Spacing */
+.moderntraining-calendar-block .fc-toolbar {
+    padding: 10px 0;
+    margin-bottom: 20px !important; /* Increase space below the header */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    /* Ensure space between left, center, and right sections */
+    justify-content: space-between;
+}
+
+/* Fix for button overlap on small screens (ensures groups wrap cleanly) */
+.moderntraining-calendar-block .fc-toolbar > * {
+    margin-bottom: 10px;
+}
+.moderntraining-calendar-block .fc-toolbar .fc-left,
+.moderntraining-calendar-block .fc-toolbar .fc-right {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+/* --- SPECIFIC SPACING FIXES --- */
+
+/* Prev/Next Group (fc-button-group) - Add spacing around the whole group */
+.moderntraining-calendar-block .fc-left .fc-button-group {
+    /* Margin to separate the prev/next group from the 'today' button */
+    margin-right: 15px;
+}
+
+/* View Mode Buttons Group (fc-button-group) */
+.moderntraining-calendar-block .fc-button-group {
+    border-radius: 8px; /* Consistent rounding */
+    overflow: hidden; /* Ensures buttons are perfectly flush */
+    box-shadow: 0 0px 0px rgba(0, 0, 0, 0);
+}
+
+/* Default Button Style */
+.moderntraining-calendar-block .fc-button {
+    border-radius: 8px !important;
+    text-transform: capitalize !important;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: none !important;
+    background-color: #f1f1f1 !important;
+    color: #555 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    margin: 2px !important; /* Crucial for making them flush */
+    line-height: 1.2 !important;
+    height: auto !important;
+}
+
+/* Cursor Pointer for ALL Event Links */
+.moderntraining-calendar-block .fc-daygrid-event-harness > a, /* Month View */
+.moderntraining-calendar-block .fc-timegrid-event-harness > a, /* Week/Day View */
+.moderntraining-calendar-block .fc-list-event-title a, /* List View Event Title Link */
+.moderntraining-calendar-block .fc-list-event-graphic a, /* List View Icon/Graphic Link */
+.moderntraining-calendar-block .fc-event-main-frame a /* Fallback for various themes/widgets */
+{
+    cursor: pointer !important;
+}
+
+/* Active Button (Month/Week/Day/List) - Use Primary Theme Blue */
+.moderntraining-calendar-block .fc-button-active {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    color: #fff !important;
+}
+
+/* Prev/Next/Today Buttons Styling - Use Dark Green Theme Color */
+.moderntraining-calendar-block .fc-prev-button,
+.moderntraining-calendar-block .fc-next-button,
+.moderntraining-calendar-block .fc-today-button {
+    background-color: #10846c !important;
+    border-color: #10846c !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    /* Margin to separate individual buttons in the navigation group */
+    margin: 0 4px !important;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+}
+.moderntraining-calendar-block .fc-prev-button:hover,
+.moderntraining-calendar-block .fc-next-button:hover,
+.moderntraining-calendar-block .fc-today-button:hover {
+    background-color: #0d6d5a !important;
+    border-color: #0d6d5a !important;
+}
+.moderntraining-calendar-block .fc-today-button {
+    font-weight: 600;
+}
+
+
+/* --- Calendar Grid and Events Styling --- */
+
+/* Day of the Week Headers (Sun, Mon, Tue...) - Applies to Month, Week, Day views */
+.moderntraining-calendar-block .fc-col-header-cell {
+    background-color: #f7f9fb;
+    padding: 8px 0;
+    font-weight: 600;
+    color: #555;
+    border: none !important;
+}
+
+/* Day Cell Styling (Month View) */
+.moderntraining-calendar-block .fc-daygrid-day {
+    border: 1px solid #e9ecef;
+}
+.moderntraining-calendar-block .fc-daygrid-day-number {
+    padding: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+
+/* --- TIME GRID SPECIFIC STYLING (Week and Day Views) --- */
+
+/* Time Column Styling (e.g., 9am, 10am) */
+.moderntraining-calendar-block .fc-timegrid-slot-label-frame {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* Day/Time Column Backgrounds/Borders */
+.moderntraining-calendar-block .fc-timegrid-cols table,
+.moderntraining-calendar-block .fc-timegrid-slots table {
+    /* Ensure borders align with the light theme */
+    border-color: #e9ecef !important;
+}
+.moderntraining-calendar-block .fc-timegrid-col {
+    /* Subtle background for columns */
+    background-color: #fff;
+    border-right: 1px solid #e9ecef !important;
+}
+.moderntraining-calendar-block .fc-timegrid-col-frame {
+    /* Ensure the day name header is aligned */
+    border-bottom: 1px solid #e9ecef !important;
+}
+/* Highlight for Current Day (If applicable) */
+.moderntraining-calendar-block .fc-day-today {
+    background-color: #f7f9fb !important; /* Subtle highlight for today */
+}
+
+
+/* Event Styling: Fix Truncation and Text Overflow (e.g., 'aABC...') */
+.moderntraining-calendar-block .fc-event-title-container {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+}
+
+/* Event Pill Styling */
+.moderntraining-calendar-block .fc-event {
+    border-radius: 4px;
+    padding: 1px 3px;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    margin-bottom: 2px;
+    border: none !important;
+}
+.moderntraining-calendar-block .fc-event-title {
+    padding-left: 3px;
+}
+
+/* --- Modal Styles (Retained) --- */
+
+.mtc-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+    z-index: 1050;
+}
+.mtc-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.mtc-modal-content {
+    background: #fff;
+    border-radius: 12px;
+    width: min(500px, 95%);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    transform: translateY(-20px);
+    transition: transform .3s ease;
+}
+.mtc-modal.open .mtc-modal-content {
+    transform: translateY(0);
+}
+.mtc-modal-header {
+    background-color: #10846c;
+    padding: 15px 20px;
+    color: #fff;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+.mtc-modal-header h4 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    padding-right: 30px;
+}
+.mtc-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #fff;
+    opacity: 0.8;
+    line-height: 1;
+    transition: opacity 0.2s;
+}
+.mtc-modal-close:hover {
+    opacity: 1;
+}
+.mtc-modal-body {
+    padding: 20px;
+    background-color: #f8f9fa;
+}
+.mtc-modal-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+.mtc-modal-item:last-child {
+    border-bottom: none;
+}
+.mtc-modal-item i {
+    font-size: 1.2rem;
+    color: #6c757d;
+    width: 30px;
+    text-align: center;
+    margin-right: 15px;
+}
+.mtc-modal-item strong {
+    display: block;
+    font-weight: 500;
+    color: #333;
+    font-size: 0.9rem;
+}
+.mtc-modal-item p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #666;
+}
+.mtc-modal-footer-action {
+    padding-top: 20px;
+    text-align: right;
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+}
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+.btn-primary:hover {
+    background-color: #0056b3;
+}
