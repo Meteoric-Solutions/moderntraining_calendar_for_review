@@ -1,0 +1,34 @@
+<div id="{{id}}" class="moderntraining-calendar-block" style="position: relative;">
+    {{#show_google_calendar}}
+        <!-- Google Calendar sync status/button integrated into header area -->
+        <div style="position: absolute; top: 8px; right: 12px; z-index: 10;">
+            {{#google_calendar_authorized}}
+                <!-- User is already subscribed - show status -->
+                <div style="background-color: #d4edda; border: 1px solid #c3e6cb; border-radius: 4px; padding: 4px 10px; display: inline-flex; align-items: center; gap: 6px; color: #155724; font-size: 12px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                    <i class="fa fa-check-circle" aria-hidden="true" style="color: #28a745;"></i>
+                    {{#str}}calendar_synced, block_moderntraining_calendar{{/str}}
+                </div>
+            {{/google_calendar_authorized}}
+            {{^google_calendar_authorized}}
+                <!-- User not subscribed - show subscribe button -->
+                <a href="{{google_calendar_authorize_url}}" class="btn btn-primary btn-sm" style="padding: 4px 12px; border-radius: 4px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+                    <i class="fa fa-calendar" aria-hidden="true"></i>
+                    {{#str}}subscribe_calendar, block_moderntraining_calendar{{/str}}
+                </a>
+            {{/google_calendar_authorized}}
+        </div>
+    {{/show_google_calendar}}
+    
+    <div class="{{#show_google_calendar}}mt-3{{/show_google_calendar}}" data-fullcalendar></div>
+
+    <div class="mtc-modal" data-event-modal aria-hidden="true">
+        <div class="mtc-modal-content">
+            <div class="mtc-modal-header">
+                <h4 data-event-title>Loading...</h4>
+                <button class="mtc-modal-close" data-event-close aria-label="Close">×</button>
+            </div>
+            <div class="mtc-modal-body" data-event-body>
+            </div>
+        </div>
+    </div>
+</div>
