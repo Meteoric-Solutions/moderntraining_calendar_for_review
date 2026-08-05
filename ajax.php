@@ -58,7 +58,10 @@ if ($trainingid > 0) {
 
 // --- Handle Full Calendar Event Feed Request (Existing Logic) ---
 $currenttime = time();
-$currentyear = date('Y');
+$currentyear = (int) date('Y');
+// Portable year filter (MySQL + PostgreSQL): compare unix timestamps, not MySQL date functions.
+$yearstart = make_timestamp($currentyear, 1, 1, 0, 0, 0);
+$yearend = make_timestamp($currentyear + 1, 1, 1, 0, 0, 0) - 1;
 
 $sql_feed = "
     SELECT tt.id, tt.name, tt.start_time, ba.completed
@@ -66,12 +69,14 @@ $sql_feed = "
     JOIN {booking_options} bo ON ba.optionid = bo.id
     JOIN {tms_trainings} tt ON bo.id = tt.optionid
     WHERE ba.userid = :userid
-      AND YEAR(FROM_UNIXTIME(tt.start_time)) = :year
+      AND tt.start_time >= :yearstart
+      AND tt.start_time <= :yearend
 ";
 
 $params = [
     'userid' => $userid,
-    'year' => $currentyear,
+    'yearstart' => $yearstart,
+    'yearend' => $yearend,
 ];
 
 $records = $DB->get_records_sql($sql_feed, $params);
